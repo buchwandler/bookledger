@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=69", "setuptools_scm[toml]>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bookledger"
+dynamic = ["version"]
+description = "Local-first CLI for ebook provenance, cataloging, reading state, and artifacts"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Bookledger contributors" }]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Utilities",
+]
+dependencies = [
+  "platformdirs>=4",
+  "pydantic>=2",
+  "rich>=13",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+interactive = ["prompt_toolkit>=3"]
+extract = []
+server = ["fastapi>=0.110", "uvicorn>=0.29"]
+test = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "pyright>=1.1", "build>=1", "pre-commit>=3.7", "twine>=5"]
+
+[project.scripts]
+bookledger = "bookledger.cli:app"
+
+[tool.setuptools]
+packages = { find = { include = ["bookledger*"] } }
+include-package-data = true
+
+[tool.setuptools.package-data]
+bookledger = ["skills/bookledger/SKILL.md"]
+
+[tool.setuptools_scm]
+fallback_version = "0.0.0.dev0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
+include = ["bookledger", "tests"]
